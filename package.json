@@ -1,0 +1,14 @@
+{
+  "name": "propertypilot-premium-smart-property-investment",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Premium real-estate discovery and investment analysis platform with HTML, custom CSS, browser JavaScript, Chart.js and a Node.js core REST API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

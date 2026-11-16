@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="PropertyPilot — explore distinctive homes and make more informed property investment decisions with rental yield, EMI and ROI tools." name="description"/>
+  <meta content="#f7f7f4" name="theme-color"/>
+  <title>
+   PropertyPilot — Find a place your capital can call home
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://images.unsplash.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="/styles.css" rel="stylesheet"/>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js">
+  </script>
+  <script defer="" src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js">
+  </script>
+  <script defer="" src="/app.js">
+  </script>
+ </head>
+ <body>
+  <div aria-atomic="true" aria-live="polite" class="toast-region" id="toast-region">
+  </div>
+  <!-- Authentication -->
+  <main class="auth-screen" id="auth-screen">
+   <section aria-label="Modern luxury home" class="auth-photo">
+    <div class="auth-photo-shade">
+    </div>
+    <a aria-label="PropertyPilot home" class="brand brand-inverse" href="#">
+     <span class="brand-symbol">
+      <i data-lucide="house">
+      </i>
+     </span>
+     <span>
+      property
+      <span class="brand-gold">
+       pilot
+      </span>
+     </span>
+    </a>
+    <div class="auth-photo-copy">
+     <span class="overline overline-light">
+      A MORE CONSIDERED WAY TO INVEST
+     </span>
+     <h1>
+      Find a place
+      <br/>
+      your capital can
+      <br/>
+      <em>
+       call home.
+      </em>
+     </h1>
+     <p>
+      Discover considered properties. Understand the numbers. Make your next move with conviction.
+     </p>
+    </div>
+    <div class="auth-photo-foot">
+     <span>
+      CURATED HOMES · CLEARER DECISIONS
+     </span>
+     <span>
+      01 / 04
+     </span>
+    </div>
+   </section>
+   <section class="auth-panel">
+    <div class="auth-panel-top">
+     <a class="brand brand-dark" href="#">
+      <span class="brand-symbol">
+       <i data-lucide="house">
+       </i>
+      </span>
+      <span>
+       property
+       <span class="brand-gold">
+        pilot
+       </span>
+      </span>
+     </a>
+     <span class="auth-security">
+      <i data-lucide="shield-check">
+      </i>
+      PRIVATE WORKSPACE
+     </span>
+    </div>
+    <div class="auth-form-wrap">
+     <span class="overline">
+      YOUR PROPERTY DESK
+     </span>
+     <h2 id="auth-title">
+      Welcome back.
+     </h2>
+     <p id="auth-subtitle">
+      Sign in to continue exploring your investment workspace.
+     </p>
+     <form class="auth-form" id="login-form">
+      <label for="login-email">
+       Email address
+      </label>
+      <div class="input-shell">
+       <i data-lucide="mail">
+       </i>
+       <input autocomplete="username" id="login-email" name="email" placeholder="you@example.com" required="" type="email"/>
+      </div>
+      <label for="login-password">
+       Password
+      </label>
+      <div class="input-shell">
+       <i data-lucide="lock-keyhole">
+       </i>
+       <input autocomplete="current-password" id="login-password" name="password" placeholder="Enter your password" required="" type="password"/>
+       <button aria-label="Show password" class="password-toggle" data-toggle-password="login-password" type="button">
+        <i data-lucide="eye">
+        </i>
+       </button>
+      </div>
+      <div class="auth-note">
+       Your account is stored in this local demo workspace.
+      </div>
+      <button class="btn btn-dark btn-full btn-large" type="submit">
+       Sign in
+       <i data-lucide="arrow-up-right">
+       </i>
+      </button>
+     </form>
+     <form class="auth-form hidden" id="register-form">
+      <label for="register-name">
+       Full name
+      </label>
+      <div class="input-shell">
+       <i data-lucide="user-round">
+       </i>
+       <input autocomplete="name" id="register-name" minlength="2" name="name" placeholder="Your name" required="" type="text"/>
+      </div>
+      <label for="register-email">
+       Email address
+      </label>
+      <div class="input-shell">
+       <i data-lucide="mail">
+       </i>
+       <input autocomplete="email" id="register-email" name="email" placeholder="you@example.com" required="" type="email"/>
+      </div>
+      <label for="register-password">
+       Create password
+      </label>
+      <div class="input-shell">
+       <i data-lucide="lock-keyhole">
+       </i>
+       <input autocomplete="new-password" id="register-password" minlength="8" name="password" placeholder="At least 8 characters" required="" type="password"/>
+       <button aria-label="Show password" class="password-toggle" data-toggle-password="register-password" type="button">
+        <i data-lucide="eye">
+        </i>
+       </button>
+      </div>
+      <button class="btn btn-dark btn-full btn-large" type="submit">
+       Create account
+       <i data-lucide="arrow-up-right">
+       </i>
+      </button>
+     </form>
+     <div class="auth-switch">
+      <span id="auth-switch-text">
+       New to PropertyPilot?
+      </span>
+      <button id="auth-switch-button" type="button">
+       Create an account
+      </button>
+     </div>
+     <div class="auth-demo-note">
+      <div>
+       <i data-lucide="key-round">
+       </i>
+       <span>
+        <strong>
+         Demo administrator
+        </strong>
+        <small>
+         admin@propertypilot.local
+        </small>
+       </span>
+      </div>
+      <button id="fill-admin" type="button">
+       Fill login
+      </button>
+     </div>
+    </div>
+    <div class="auth-panel-bottom">
+     <span>
+      © 2026 PropertyPilot
+     </span>
+     <span>
+      Made for thoughtful investors
+     </span>
+    </div>
+   </section>
+  </main>
+  <!-- Application -->
+  <div class="app-shell hidden" id="app-shell">
+   <header class="site-header">
+    <div class="header-inner">
+     <button aria-label="Open navigation" class="icon-button mobile-menu" id="mobile-menu">
+      <i data-lucide="menu">
+      </i>
+     </button>
+     <a aria-label="PropertyPilot home" class="brand brand-dark" data-page="overview" href="#">
+      <span class="brand-symbol">
+       <i data-lucide="house">
+       </i>
+      </span>
+      <span>
+       property
+       <span class="brand-gold">
+        pilot
+       </span>
+      </span>
+     </a>
+     <nav aria-label="Main navigation" class="main-nav" id="sidebar">
+      <button aria-label="Close navigation" class="icon-button sidebar-close" id="sidebar-close">
+       <i data-lucide="x">
+       </i>
+      </button>
+      <button class="nav-link active" data-page="overview">
+       Discover
+      </button>
+      <button class="nav-link" data-page="properties">
+       Properties
+      </button>
+      <button class="nav-link" data-page="compare">
+       Compare
+       <span class="nav-count" id="compare-nav-count">
+        0
+       </span>
+      </button>
+      <button class="nav-link" data-page="calculator">
+       Investment tools
+      </button>
+      <button class="nav-link" data-page="saved">
+       Saved
+       <span class="nav-count" id="nav-saved-count">
+        0
+       </span>
+      </button>
+      <button class="nav-link hidden" data-page="admin" id="admin-nav-link">
+       Admin
+      </button>
+     </nav>
+     <div class="header-actions">
+      <button aria-label="About PropertyPilot" class="icon-button help-button" id="topbar-help" title="About this project">
+       <i data-lucide="circle-help">
+       </i>
+      </button>
+      <div class="topbar-user">
+       <div class="topbar-avatar" id="topbar-avatar">
+        PP
+       </div>
+       <div class="user-lines">
+        <strong id="topbar-name">
+         Investor
+        </strong>
+        <span id="topbar-role">
+         Investor
+        </span>
+       </div>
+      </div>
+      <button aria-label="Sign out" class="icon-button logout-button" id="logout-button" title="Sign out">
+       <i data-lucide="log-out">
+       </i>
+      </button>
+      <span class="sr-only" id="metric-saved">
+       0
+      </span>
+      <span class="sr-only" id="nav-property-count">
+       0
+      </span>
+      <span class="sr-only" id="welcome-name">
+       Investor
+      </span>
+      <div class="hidden" id="signal-list">
+      </div>
+      <span class="sr-only" id="sidebar-name">
+       Investor
+      </span>
+      <span class="sr-only" id="sidebar-role">
+       Investor account
+      </span>
+      <span class="sr-only" id="sidebar-avatar">
+       PP
+      </span>
+     </div>
+    </div>
+    <div class="header-meta">
+     <span>
+      PROPERTY, WITH PERSPECTIVE
+     </span>
+     <span id="topbar-date">
+      MONDAY, 09 NOVEMBER 2026
+     </span>
+     <span id="breadcrumb-current">
+      Discover
+     </span>
+    </div>
+   </header>
+   <main class="page-container">
+    <!-- Discover / landing overview -->
+    <section class="page-section active" id="page-overview">
+     <section class="hero-section">
+      <div class="hero-copy">
+       <span class="overline">
+        <span class="gold-line">
+        </span>
+        A BETTER WAY TO FIND VALUE
+       </span>
+       <h1>
+        Find a place
+        <br/>
+        your capital can
+        <br/>
+        <em>
+         call home.
+        </em>
+       </h1>
+       <p>
+        Distinctive homes. Transparent numbers. A calmer, smarter approach to property investment.
+       </p>
+       <div class="hero-actions">
+        <button class="btn btn-dark" data-page="properties">
+         Explore properties
+         <i data-lucide="arrow-up-right">
+         </i>
+        </button>
+        <button class="text-button" data-page="calculator">
+         Run the numbers
+         <i data-lucide="arrow-right">
+         </i>
+        </button>
+       </div>
+       <div class="hero-trust">
+        <div class="trust-avatars">
+         <span>
+          R
+         </span>
+         <span>
+          A
+         </span>
+         <span>
+          M
+         </span>
+         <span>
+          +
+         </span>
+        </div>
+        <div>
+         <strong>
+          Research before you commit.
+         </strong>
+         <small>
+          Compare · Calculate · Decide
+         </small>
+        </div>
+       </div>
+      </div>
+      <div class="hero-visual">
+       <img alt="Contemporary architectural home surrounded by landscaped greenery" fetchpriority="high" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1800&amp;q=90"/>
+       <div class="hero-image-label">
+        <span>
+         THE ARCHITECTURE EDIT
+        </span>
+        <strong>
+         Spaces with a point of view.
+        </strong>
+       </div>
+       <div class="hero-image-index">
+        01
+        <span>
+         /
+        </span>
+        04
+       </div>
+       <div class="hero-floating-note">
+        <span class="floating-icon">
+         <i data-lucide="chart-no-axes-combined">
+         </i>
+        </span>
+        <div>
+         <small>
+          INVESTMENT SNAPSHOT
+         </small>
+         <strong>
+          Numbers, not noise.
+         </strong>
+         <span>
+          See the yield behind the view.
+         </span>
+        </div>
+       </div>
+      </div>
+     </section>
+     <section aria-label="Quick property search" class="search-strip">
+      <div class="search-strip-title">
+       <span class="overline">
+        START YOUR SEARCH
+       </span>
+       <strong>
+        What feels like the right move?
+       </strong>
+      </div>
+      <div class="quick-search-controls">
+       <label class="quick-search-input">
+        <i data-lucide="search">
+        </i>
+        <input aria-label="Search properties" id="home-search" placeholder="City, locality or property name" type="search"/>
+       </label>
+       <label>
+        <span>
+         LOCATION
+        </span>
+        <select id="home-city-filter">
+         <option value="">
+          All locations
+         </option>
+        </select>
+       </label>
+       <label>
+        <span>
+         PROPERTY TYPE
+        </span>
+        <select id="home-type-filter">
+         <option value="">
+          Any type
+         </option>
+         <option>
+          Apartment
+         </option>
+         <option>
+          Villa
+         </option>
+         <option>
+          Commercial
+         </option>
+         <option>
+          Plot
+         </option>
+        </select>
+       </label>
+       <button class="btn btn-dark" id="home-search-button">
+        Find a home
+        <i data-lucide="arrow-up-right">
+        </i>
+       </button>
+      </div>
+     </section>
+     <section class="content-section properties-intro-section">
+      <div class="section-intro">
+       <div>
+        <span class="overline">
+         A SELECTION OF HOMES
+        </span>
+        <h2>
+         New properties
+         <span class="heading-gold">
+          .
+         </span>
+        </h2>
+       </div>
+       <div class="section-intro-side">
+        <p>
+         A considered collection of residential and commercial spaces selected to help you explore the relationship between place and potential.
+        </p>
+        <button class="text-button" data-page="properties">
+         View all properties
+         <i data-lucide="arrow-up-right">
+         </i>
+        </button>
+       </div>
+      </div>
+      <div class="property-grid featured-grid" id="featured-properties">
+      </div>
+      <div class="center-action">
+       <button class="btn btn-outline" data-page="properties">
+        Explore the full collection
+        <i data-lucide="arrow-right">
+        </i>
+       </button>
+      </div>
+     </section>
+     <section class="stat-band">
+      <div class="stat-band-intro">
+       <span class="overline overline-light">
+        THE PROPERTY PILOT VIEW
+       </span>
+       <h2>
+        Look beyond
+        <br/>
+        the asking price.
+       </h2>
+      </div>
+      <div class="stat-item">
+       <strong id="metric-properties">
+        24
+       </strong>
+       <span>
+        CURATED LISTINGS
+       </span>
+       <small>
+        Across Indian cities
+       </small>
+      </div>
+      <div class="stat-item">
+       <strong id="metric-yield">
+        5.4%
+       </strong>
+       <span>
+        AVERAGE GROSS YIELD
+       </span>
+       <small>
+        Based on sample rents
+       </small>
+      </div>
+      <div class="stat-item">
+       <strong id="metric-price">
+        ₹1.08 Cr
+       </strong>
+       <span>
+        AVERAGE ASKING PRICE
+       </span>
+       <small>
+        Illustrative inventory
+       </small>
+      </div>
+     </section>
+     <section class="content-section philosophy-section">
+      <div class="section-intro">
+       <div>
+        <span class="overline">
+         A CLEARER WAY TO INVEST
+        </span>
+        <h2>
+         See the whole picture
+         <span class="heading-gold">
+          .
+         </span>
+        </h2>
+       </div>
+       <div class="section-intro-side">
+        <p>
+         A beautiful property is only part of the decision. The economics should be just as compelling.
+        </p>
+       </div>
+      </div>
+      <div class="philosophy-grid">
+       <article class="philosophy-card">
+        <span class="philosophy-number">
+         01
+        </span>
+        <div class="philosophy-icon">
+         <i data-lucide="scan-search">
+         </i>
+        </div>
+        <h3>
+         Find the right fit
+        </h3>
+        <p>
+         Explore locations, property types and distinctive homes through one focused marketplace.
+        </p>
+        <button class="text-button" data-page="properties">
+         Explore collection
+         <i data-lucide="arrow-up-right">
+         </i>
+        </button>
+       </article>
+       <article class="philosophy-card philosophy-card-featured">
+        <span class="philosophy-number">
+         02
+        </span>
+        <div class="philosophy-icon">
+         <i data-lucide="chart-no-axes-combined">
+         </i>
+        </div>
+        <h3>
+         Understand the numbers
+        </h3>
+        <p>
+         Model monthly EMI, rental yield, cash flow, loan interest and a simplified holding-period return.
+        </p>
+        <button class="text-button" data-page="calculator">
+         Open calculator
+         <i data-lucide="arrow-up-right">
+         </i>
+        </button>
+       </article>
+       <article class="philosophy-card">
+        <span class="philosophy-number">
+         03
+        </span>
+        <div class="philosophy-icon">
+         <i data-lucide="scale">
+         </i>
+        </div>
+        <h3>
+         Compare with clarity
+        </h3>
+        <p>
+         Put up to three properties side by side and make the trade-offs visible.
+        </p>
+        <button class="text-button" data-page="compare">
+         Compare homes
+         <i data-lucide="arrow-up-right">
+         </i>
+        </button>
+       </article>
+      </div>
+     </section>
+     <section class="editorial-feature">
+      <div class="editorial-image">
+       <img alt="Sculptural modern villa with a garden and expansive windows" loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1600&amp;q=88"/>
+       <span class="image-caption">
+        THE SPACES WE COME HOME TO
+       </span>
+      </div>
+      <div class="editorial-copy">
+       <span class="overline">
+        PROPERTY IS MORE THAN A NUMBER
+       </span>
+       <h2>
+        Spaces that inspire.
+        <br/>
+        <em>
+         Decisions that endure.
+        </em>
+       </h2>
+       <p>
+        From calm city apartments to expansive family villas, the right property balances how it feels to live there with how it performs over time.
+       </p>
+       <div class="editorial-points">
+        <span>
+         <i data-lucide="check">
+         </i>
+         Compare potential rental income
+        </span>
+        <span>
+         <i data-lucide="check">
+         </i>
+         Understand financing scenarios
+        </span>
+        <span>
+         <i data-lucide="check">
+         </i>
+         Model long-term assumptions
+        </span>
+       </div>
+       <button class="btn btn-dark" data-page="calculator">
+        Explore the investment tools
+        <i data-lucide="arrow-up-right">
+        </i>
+       </button>
+      </div>
+     </section>
+     <section class="content-section selected-projects-section">
+      <div class="section-intro">
+       <div>
+        <span class="overline">
+         THE ARCHITECTURE EDIT
+        </span>
+        <h2>
+         Homes with character
+         <span class="heading-gold">
+          .
+         </span>
+        </h2>
+       </div>
+       <div class="section-intro-side">
+        <p>
+         A visual selection of contemporary architecture, inviting interiors and considered design details.
+        </p>
+       </div>
+      </div>
+      <div class="visual-gallery">
+       <article class="gallery-tile gallery-tile-large">
+        <img alt="Minimalist contemporary home exterior" loading="lazy" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=1200&amp;q=88"/>
+        <div>
+         <span>
+          01 / RESIDENTIAL
+         </span>
+         <strong>
+          Modern minimalism
+         </strong>
+        </div>
+       </article>
+       <article class="gallery-tile">
+        <img alt="Warm neutral contemporary living room" loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=900&amp;q=88"/>
+        <div>
+         <span>
+          02 / INTERIORS
+         </span>
+         <strong>
+          Quiet luxury
+         </strong>
+        </div>
+       </article>
+       <article class="gallery-tile">
+        <img alt="Bright modern residence with indoor outdoor connection" loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=900&amp;q=88"/>
+        <div>
+         <span>
+          03 / LIVING
+         </span>
+         <strong>
+          Light and space
+         </strong>
+        </div>
+       </article>
+      </div>
+     </section>
+     <section class="insights-section">
+      <div class="insights-copy">
+       <span class="overline overline-light">
+        THE NUMBERS, MADE VISIBLE
+       </span>
+       <h2>
+        A more confident
+        <br/>
+        <em>
+         investment view.
+        </em>
+       </h2>
+       <p>
+        Rental yield is a starting point, not the whole story. Explore city-level averages in the sample inventory, then test your own assumptions in the investment calculator.
+       </p>
+       <button class="btn btn-light" data-page="calculator">
+        Model an investment
+        <i data-lucide="arrow-up-right">
+        </i>
+       </button>
+      </div>
+      <div class="insights-chart-card">
+       <div class="panel-heading">
+        <div>
+         <span class="overline">
+          MARKET SNAPSHOT
+         </span>
+         <h3>
+          Rental yield by city
+         </h3>
+         <p>
+          Average gross yield · Sample listings only
+         </p>
+        </div>
+        <span class="chart-period">
+         ANNUAL %
+        </span>
+       </div>
+       <div class="chart-canvas-wrap">
+        <canvas aria-label="Average gross rental yield by city" id="yield-chart">
+        </canvas>
+       </div>
+       <p class="chart-disclaimer">
+        Illustrative dataset; not verified market averages.
+       </p>
+      </div>
+     </section>
+     <section class="content-section api-section">
+      <div class="section-intro">
+       <div>
+        <span class="overline">
+         CONNECTED SOURCES
+        </span>
+        <h2>
+         Built to connect
+         <span class="heading-gold">
+          .
+         </span>
+        </h2>
+       </div>
+       <div class="section-intro-side">
+        <p>
+         PropertyPilot includes its own local REST API and optional connectors for live external listing, photo and location data.
+        </p>
+       </div>
+      </div>
+      <div class="api-provider-grid">
+       <article class="api-provider-card">
+        <span class="api-provider-icon">
+         <i data-lucide="database">
+         </i>
+        </span>
+        <div>
+         <strong>
+          PropertyPilot REST API
+         </strong>
+         <p>
+          Local curated property inventory, accounts, favorites and investment calculations.
+         </p>
+        </div>
+        <span class="api-status status-live" id="api-status-local">
+         LOCAL API
+        </span>
+       </article>
+       <article class="api-provider-card">
+        <span class="api-provider-icon">
+         <i data-lucide="house">
+         </i>
+        </span>
+        <div>
+         <strong>
+          RentCast listings
+         </strong>
+         <p>
+          Optional external sale listings feed. Requires an API key and currently covers US properties.
+         </p>
+        </div>
+        <span class="api-status" id="api-status-rentcast">
+         KEY REQUIRED
+        </span>
+       </article>
+       <article class="api-provider-card">
+        <span class="api-provider-icon">
+         <i data-lucide="images">
+         </i>
+        </span>
+        <div>
+         <strong>
+          Unsplash photos
+         </strong>
+         <p>
+          Optional image search with photographer attribution. Curated image URLs are used by default.
+         </p>
+        </div>
+        <span class="api-status" id="api-status-unsplash">
+         KEY REQUIRED
+        </span>
+       </article>
+       <article class="api-provider-card">
+        <span class="api-provider-icon">
+         <i data-lucide="map-pin">
+         </i>
+        </span>
+        <div>
+         <strong>
+          OpenStreetMap search
+         </strong>
+         <p>
+          Location lookup for city and locality discovery, using the Nominatim geocoding service.
+         </p>
+        </div>
+        <span class="api-status status-live" id="api-status-geocode">
+         AVAILABLE
+        </span>
+       </article>
+      </div>
+     </section>
+     <section class="testimonial-section">
+      <div class="testimonial-photo">
+       <img alt="Modern house framed by mature trees" loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1300&amp;q=85"/>
+       <span>
+        DESIGNED AROUND BETTER DECISIONS
+       </span>
+      </div>
+      <div class="testimonial-copy">
+       <span class="overline">
+        A DIFFERENT WAY TO LOOK AT PROPERTY
+       </span>
+       <h2>
+        Less guesswork.
+        <br/>
+        <em>
+         More perspective.
+        </em>
+       </h2>
+       <blockquote>
+        “The best property decisions happen when the emotional appeal of a home and the financial reality of owning it can be considered together.”
+       </blockquote>
+       <div class="testimonial-byline">
+        <span class="testimonial-avatar">
+         PP
+        </span>
+        <div>
+         <strong>
+          The PropertyPilot approach
+         </strong>
+         <small>
+          Explore · Evaluate · Decide
+         </small>
+        </div>
+       </div>
+      </div>
+     </section>
+     <section class="closing-cta">
+      <div>
+       <span class="overline overline-light">
+        YOUR NEXT CHAPTER STARTS HERE
+       </span>
+       <h2>
+        Find the home.
+        <br/>
+        <em>
+         Understand the value.
+        </em>
+       </h2>
+       <p>
+        Start with a place that feels right. Then make sure the numbers do too.
+       </p>
+      </div>
+      <div class="closing-cta-actions">
+       <button class="btn btn-light" data-page="properties">
+        Explore the collection
+        <i data-lucide="arrow-up-right">
+        </i>
+       </button>
+       <button class="text-button text-button-light" data-page="calculator">
+        Open investment calculator
+        <i data-lucide="arrow-right">
+        </i>
+       </button>
+      </div>
+     </section>
+    </section>
+    <!-- Property marketplace -->
+    <section class="page-section" id="page-properties">
+     <div class="page-heading-row">
+      <div>
+       <span class="overline">
+        THE PROPERTY COLLECTION
+       </span>
+       <h1>
+        Find your next
+        <br/>
+        <em>
+         opportunity.
+        </em>
+       </h1>
+       <p class="page-subtitle">
+        Explore a wider collection of illustrative residential and commercial listings.
+       </p>
+      </div>
+      <div class="page-heading-aside">
+       <span class="eyebrow-number" id="listing-count">
+        24
+       </span>
+       <span>
+        CURATED DEMO LISTINGS
+       </span>
+      </div>
+     </div>
+     <div class="filter-panel">
+      <div class="filter-topline">
+       <strong>
+        Refine your search
+       </strong>
+       <span>
+        Find the right balance of place, price and potential.
+       </span>
+      </div>
+      <div class="filter-bar">
+       <label class="search-field">
+        <i data-lucide="search">
+        </i>
+        <input aria-label="Search property listings" id="property-search" placeholder="Search property, city or locality" type="search"/>
+       </label>
+       <select aria-label="Filter by city" id="city-filter">
+        <option value="">
+         All cities
+        </option>
+       </select>
+       <select aria-label="Filter by property type" id="type-filter">
+        <option value="">
+         All property types
+        </option>
+        <option>
+         Apartment
+        </option>
+        <option>
+         Villa
+        </option>
+        <option>
+         Commercial
+        </option>
+        <option>
+         Plot
+        </option>
+       </select>
+       <select aria-label="Sort properties" id="sort-filter">
+        <option value="recommended">
+         Recommended
+        </option>
+        <option value="yield">
+         Highest rental yield
+        </option>
+        <option value="price-low">
+         Price: low to high
+        </option>
+        <option value="price-high">
+         Price: high to low
+        </option>
+       </select>
+       <button class="btn btn-outline" id="clear-filters">
+        Reset
+        <i data-lucide="rotate-ccw">
+        </i>
+       </button>
+      </div>
+      <div class="results-meta">
+       <span id="results-label">
+        Showing all properties
+       </span>
+       <span class="dataset-note">
+        <i data-lucide="info">
+        </i>
+        SAMPLE DATA · NOT LIVE MARKET INVENTORY
+       </span>
+      </div>
+     </div>
+     <div class="property-grid" id="all-properties">
+     </div>
+     <div class="empty-state hidden" id="property-empty">
+      <span>
+       <i data-lucide="search-x">
+       </i>
+      </span>
+      <h3>
+       No properties found
+      </h3>
+      <p>
+       Try a different city, property type or search term.
+      </p>
+      <button class="btn btn-outline" id="empty-clear">
+       Reset filters
+      </button>
+     </div>
+     <section class="external-feed-section">
+      <div class="section-intro compact-intro">
+       <div>
+        <span class="overline">
+         OPTIONAL EXTERNAL FEED
+        </span>
+        <h2>
+         Explore US listings
+         <span class="heading-gold">
+          .
+         </span>
+        </h2>
+       </div>
+       <div class="section-intro-side">
+        <p>
+         Connect a RentCast API key in the project’s
+         <code>
+          .env
+         </code>
+         file to query external US sale listings. These results remain separate from the INR demo inventory.
+        </p>
+       </div>
+      </div>
+      <div class="external-search">
+       <label>
+        <span>
+         CITY
+        </span>
+        <input id="rentcast-city" placeholder="Austin" type="text" value="Austin"/>
+       </label>
+       <label>
+        <span>
+         STATE CODE
+        </span>
+        <input id="rentcast-state" maxlength="2" placeholder="TX" type="text" value="TX"/>
+       </label>
+       <button class="btn btn-dark" id="rentcast-search-button">
+        Load external listings
+        <i data-lucide="arrow-up-right">
+        </i>
+       </button>
+       <span class="feed-status" id="rentcast-feed-status">
+        Requires RENTCAST_API_KEY
+       </span>
+      </div>
+      <div class="external-listing-grid" id="external-api-results">
+      </div>
+     </section>
+     <section class="api-lab-section">
+      <div class="api-lab-heading">
+       <span class="overline">
+        IMAGE &amp; LOCATION TOOLS
+       </span>
+       <h3>
+        Bring a little more context into view.
+       </h3>
+      </div>
+      <div class="api-lab-grid">
+       <article class="api-lab-card">
+        <div class="api-lab-card-head">
+         <span class="lab-icon">
+          <i data-lucide="images">
+          </i>
+         </span>
+         <div>
+          <strong>
+           Photo discovery
+          </strong>
+          <small>
+           Unsplash API · key required
+          </small>
+         </div>
+        </div>
+        <div class="lab-search-row">
+         <input id="photo-query" placeholder="Search architecture photos" type="search" value="modern luxury home exterior"/>
+         <button class="btn btn-outline" id="photo-search-button">
+          Search
+         </button>
+        </div>
+        <div class="photo-api-results" id="photo-api-results">
+         <p class="lab-placeholder">
+          Search for architectural images once an Unsplash access key is configured.
+         </p>
+        </div>
+       </article>
+       <article class="api-lab-card">
+        <div class="api-lab-card-head">
+         <span class="lab-icon">
+          <i data-lucide="map-pin">
+          </i>
+         </span>
+         <div>
+          <strong>
+           Location lookup
+          </strong>
+          <small>
+           OpenStreetMap Nominatim · public geocoding
+          </small>
+         </div>
+        </div>
+        <div class="lab-search-row">
+         <input id="geo-query" placeholder="Try New Town, Kolkata" type="search"/>
+         <button class="btn btn-outline" id="geo-search-button">
+          Find place
+         </button>
+        </div>
+        <div class="geo-api-results" id="geo-api-results">
+         <p class="lab-placeholder">
+          Look up a city or locality to see its mapped address and coordinates.
+         </p>
+        </div>
+       </article>
+      </div>
+     </section>
+    </section>
+    <!-- Comparison -->
+    <section class="page-section" id="page-compare">
+     <div class="page-heading-row">
+      <div>
+       <span class="overline">
+        SIDE-BY-SIDE ANALYSIS
+       </span>
+       <h1>
+        Compare the
+        <br/>
+        <em>
+         possibilities.
+        </em>
+       </h1>
+       <p class="page-subtitle">
+        Put the details next to each other. Understand the trade-offs.
+       </p>
+      </div>
+      <button class="btn btn-outline" data-page="properties">
+       <i data-lucide="plus">
+       </i>
+       Add properties
+      </button>
+     </div>
+     <div class="compare-toolbar">
+      <div>
+       <strong>
+        <span id="compare-count">
+         0
+        </span>
+        / 3 properties selected
+       </strong>
+       <span>
+        Select up to three listings from the collection.
+       </span>
+      </div>
+      <button class="text-button" id="clear-compare">
+       Clear selection
+       <i data-lucide="x">
+       </i>
+      </button>
+     </div>
+     <div class="compare-content" id="compare-content">
+      <div class="empty-state">
+       <span>
+        <i data-lucide="scale">
+        </i>
+       </span>
+       <h3>
+        Your comparison starts here
+       </h3>
+       <p>
+        Add properties from the collection using the compare control on each card.
+       </p>
+       <button class="btn btn-dark" data-page="properties">
+        Explore properties
+        <i data-lucide="arrow-right">
+        </i>
+       </button>
+      </div>
+     </div>
+    </section>
+    <!-- Investment calculator -->
+    <section class="page-section" id="page-calculator">
+     <div class="page-heading-row">
+      <div>
+       <span class="overline">
+        INVESTMENT MODELLING
+       </span>
+       <h1>
+        Make the numbers
+        <br/>
+        <em>
+         make sense.
+        </em>
+       </h1>
+       <p class="page-subtitle">
+        Test the assumptions behind a property before making a decision.
+       </p>
+      </div>
+      <span class="calculation-badge">
+       <i data-lucide="calculator">
+       </i>
+       LIVE CALCULATION
+      </span>
+     </div>
+     <div class="calculator-layout">
+      <form class="panel calculator-form" id="calculator-form">
+       <div class="panel-heading">
+        <div>
+         <h3>
+          Property &amp; financing
+         </h3>
+         <p>
+          Change any input to model a different scenario.
+         </p>
+        </div>
+        <span class="step-index">
+         01 / 02
+        </span>
+       </div>
+       <div class="form-section-label">
+        PURCHASE DETAILS
+       </div>
+       <div class="form-grid two-cols">
+        <div class="field-group">
+         <label for="calc-price">
+          Property price
+          <span>
+           ₹
+          </span>
+         </label>
+         <input id="calc-price" min="100000" required="" step="100000" type="number" value="9800000"/>
+        </div>
+        <div class="field-group">
+         <label for="calc-down">
+          Down payment
+          <span>
+           %
+          </span>
+         </label>
+         <input id="calc-down" max="100" min="0" required="" step="1" type="number" value="20"/>
+        </div>
+       </div>
+       <div class="form-section-label">
+        LOAN ASSUMPTIONS
+       </div>
+       <div class="form-grid two-cols">
+        <div class="field-group">
+         <label for="calc-interest">
+          Interest rate
+          <span>
+           % p.a.
+          </span>
+         </label>
+         <input id="calc-interest" max="30" min="0" required="" step="0.1" type="number" value="8.5"/>
+        </div>
+        <div class="field-group">
+         <label for="calc-tenure">
+          Loan tenure
+          <span>
+           years
+          </span>
+         </label>
+         <input id="calc-tenure" max="40" min="1" required="" step="1" type="number" value="20"/>
+        </div>
+       </div>
+       <div class="form-section-label">
+        RENTAL ASSUMPTIONS
+       </div>
+       <div class="form-grid two-cols">
+        <div class="field-group">
+         <label for="calc-rent">
+          Expected monthly rent
+          <span>
+           ₹
+          </span>
+         </label>
+         <input id="calc-rent" min="0" required="" step="1000" type="number" value="39000"/>
+        </div>
+        <div class="field-group">
+         <label for="calc-maintenance">
+          Monthly maintenance
+          <span>
+           ₹
+          </span>
+         </label>
+         <input id="calc-maintenance" min="0" required="" step="100" type="number" value="3500"/>
+        </div>
+        <div class="field-group">
+         <label for="calc-vacancy">
+          Vacancy allowance
+          <span>
+           %
+          </span>
+         </label>
+         <input id="calc-vacancy" max="100" min="0" required="" step="1" type="number" value="5"/>
+        </div>
+        <div class="field-group">
+         <label for="calc-appreciation">
+          Annual appreciation
+          <span>
+           %
+          </span>
+         </label>
+         <input id="calc-appreciation" max="30" min="-20" required="" step="0.1" type="number" value="6"/>
+        </div>
+       </div>
+       <div class="form-section-label">
+        LONG-TERM OUTLOOK
+       </div>
+       <div class="form-grid two-cols">
+        <div class="field-group">
+         <label for="calc-holding">
+          Holding period
+          <span>
+           years
+          </span>
+         </label>
+         <input id="calc-holding" max="40" min="1" required="" step="1" type="number" value="5"/>
+        </div>
+        <div class="field-group">
+         <label for="calc-costs">
+          Purchase costs
+          <span>
+           %
+          </span>
+         </label>
+         <input id="calc-costs" max="25" min="0" required="" step="0.5" type="number" value="6"/>
+        </div>
+       </div>
+       <div class="form-footnote">
+        <i data-lucide="info">
+        </i>
+        <span>
+         Illustrative model. Taxes, insurance, repairs, rent escalation and selling costs are excluded.
+        </span>
+       </div>
+       <button class="btn btn-dark btn-full btn-large" id="calculate-button" type="submit">
+        Calculate investment
+        <i data-lucide="arrow-right">
+        </i>
+       </button>
+      </form>
+      <div class="calculator-results">
+       <div class="panel results-primary">
+        <div class="results-primary-top">
+         <div>
+          <span class="result-label">
+           ESTIMATED MONTHLY EMI
+          </span>
+          <div class="emi-value" id="result-emi">
+           ₹66,000
+          </div>
+         </div>
+         <span class="result-icon">
+          <i data-lucide="wallet">
+          </i>
+         </span>
+        </div>
+        <div class="emi-breakdown">
+         <div>
+          <span>
+           Loan amount
+          </span>
+          <strong id="result-loan">
+           ₹78.40 L
+          </strong>
+         </div>
+         <div>
+          <span>
+           Initial investment
+          </span>
+          <strong id="result-investment">
+           ₹33.32 L
+          </strong>
+         </div>
+         <div>
+          <span>
+           Total interest over loan
+          </span>
+          <strong id="result-interest">
+           ₹80.00 L
+          </strong>
+         </div>
+        </div>
+       </div>
+       <div class="result-metric-grid">
+        <div class="result-metric">
+         <span>
+          Net rental yield
+         </span>
+         <strong id="result-yield">
+          3.8%
+         </strong>
+         <small>
+          After vacancy &amp; maintenance
+         </small>
+        </div>
+        <div class="result-metric">
+         <span>
+          Monthly cash flow
+         </span>
+         <strong class="negative-value" id="result-cashflow">
+          −₹34,000
+         </strong>
+         <small>
+          Rent less costs and EMI
+         </small>
+        </div>
+        <div class="result-metric">
+         <span>
+          Projected ROI
+         </span>
+         <strong id="result-roi">
+          21.4%
+         </strong>
+         <small>
+          At selected holding period
+         </small>
+        </div>
+        <div class="result-metric">
+         <span>
+          Projected property value
+         </span>
+         <strong id="result-value">
+          ₹1.31 Cr
+         </strong>
+         <small id="result-holding-note">
+          After 5 years
+         </small>
+        </div>
+       </div>
+       <article class="panel calc-chart-panel">
+        <div class="panel-heading">
+         <div>
+          <h3>
+           Where the money goes
+          </h3>
+          <p>
+           Principal and interest across the full loan
+          </p>
+         </div>
+         <span class="chart-period">
+          MODEL OUTPUT
+         </span>
+        </div>
+        <div class="calc-chart-grid">
+         <div class="donut-wrap">
+          <canvas aria-label="Loan principal and interest breakdown" id="loan-chart">
+          </canvas>
+          <div class="donut-center">
+           <strong id="chart-principal">
+            49%
+           </strong>
+           <span>
+            PRINCIPAL
+           </span>
+          </div>
+         </div>
+         <div class="chart-legend">
+          <div>
+           <span class="legend-dot dot-principal">
+           </span>
+           <span>
+            Principal
+           </span>
+           <strong id="legend-principal">
+            ₹78.40 L
+           </strong>
+          </div>
+          <div>
+           <span class="legend-dot dot-interest">
+           </span>
+           <span>
+            Interest
+           </span>
+           <strong id="legend-interest">
+            ₹80.00 L
+           </strong>
+          </div>
+          <div>
+           <span class="legend-dot dot-rent">
+           </span>
+           <span>
+            Net annual rent
+           </span>
+           <strong id="legend-rent">
+            ₹4.26 L
+           </strong>
+          </div>
+         </div>
+        </div>
+        <div class="coverage-meter">
+         <div>
+          <span>
+           Net rent covers
+          </span>
+          <strong id="rent-coverage">
+           48%
+          </strong>
+         </div>
+         <div class="coverage-track">
+          <span id="coverage-bar">
+          </span>
+         </div>
+        </div>
+       </article>
+       <div class="results-disclaimer">
+        <i data-lucide="alert-circle">
+        </i>
+        <span>
+         Projection is a simplified scenario, not a guarantee or recommendation. Check assumptions with qualified professionals.
+        </span>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Saved properties -->
+    <section class="page-section" id="page-saved">
+     <div class="page-heading-row">
+      <div>
+       <span class="overline">
+        YOUR PERSONAL COLLECTION
+       </span>
+       <h1>
+        Saved for
+        <br/>
+        <em>
+         another look.
+        </em>
+       </h1>
+       <p class="page-subtitle">
+        Keep the properties you are considering close at hand.
+       </p>
+      </div>
+      <button class="btn btn-outline" data-page="properties">
+       <i data-lucide="plus">
+       </i>
+       Find more
+      </button>
+     </div>
+     <div class="property-grid" id="saved-properties">
+     </div>
+     <div class="empty-state hidden" id="saved-empty">
+      <span>
+       <i data-lucide="heart">
+       </i>
+      </span>
+      <h3>
+       Your shortlist is waiting
+      </h3>
+      <p>
+       Save a property to build a shortlist worth comparing.
+      </p>
+      <button class="btn btn-dark" data-page="properties">
+       Explore properties
+       <i data-lucide="arrow-right">
+       </i>
+      </button>
+     </div>
+    </section>
+    <!-- Admin -->
+    <section class="page-section" id="page-admin">
+     <div class="page-heading-row">
+      <div>
+       <span class="overline">
+        PLATFORM CONTROL
+       </span>
+       <h1>
+        Admin
+        <br/>
+        <em>
+         workspace.
+        </em>
+       </h1>
+       <p class="page-subtitle">
+        Manage the sample collection, user accounts and recent activity.
+       </p>
+      </div>
+      <button class="btn btn-dark" id="admin-add-property">
+       <i data-lucide="plus">
+       </i>
+       Add property
+      </button>
+     </div>
+     <div class="metric-grid admin-metrics">
+      <article class="metric-card">
+       <div class="metric-top">
+        <span>
+         Inventory
+        </span>
+        <span class="metric-icon">
+         <i data-lucide="building-2">
+         </i>
+        </span>
+       </div>
+       <div class="metric-value" id="admin-total-properties">
+        —
+       </div>
+       <div class="metric-foot">
+        Active property listings
+       </div>
+      </article>
+      <article class="metric-card">
+       <div class="metric-top">
+        <span>
+         Active investors
+        </span>
+        <span class="metric-icon">
+         <i data-lucide="users">
+         </i>
+        </span>
+       </div>
+       <div class="metric-value" id="admin-active-users">
+        —
+       </div>
+       <div class="metric-foot">
+        Registered user accounts
+       </div>
+      </article>
+      <article class="metric-card">
+       <div class="metric-top">
+        <span>
+         Inventory value
+        </span>
+        <span class="metric-icon">
+         <i data-lucide="landmark">
+         </i>
+        </span>
+       </div>
+       <div class="metric-value" id="admin-total-value">
+        —
+       </div>
+       <div class="metric-foot">
+        Combined asking prices
+       </div>
+      </article>
+      <article class="metric-card">
+       <div class="metric-top">
+        <span>
+         Average gross yield
+        </span>
+        <span class="metric-icon">
+         <i data-lucide="chart-no-axes-combined">
+         </i>
+        </span>
+       </div>
+       <div class="metric-value" id="admin-average-yield">
+        —
+       </div>
+       <div class="metric-foot">
+        Across listed inventory
+       </div>
+      </article>
+     </div>
+     <div class="admin-grid">
+      <article class="panel admin-table-panel">
+       <div class="panel-heading">
+        <div>
+         <h3>
+          Property inventory
+         </h3>
+         <p>
+          Create, update or remove listing records.
+         </p>
+        </div>
+        <span class="table-count" id="admin-property-count">
+         0 LISTINGS
+        </span>
+       </div>
+       <div class="table-scroll">
+        <table class="data-table">
+         <thead>
+          <tr>
+           <th>
+            PROPERTY
+           </th>
+           <th>
+            CITY
+           </th>
+           <th>
+            ASKING PRICE
+           </th>
+           <th>
+            GROSS YIELD
+           </th>
+           <th>
+            STATUS
+           </th>
+           <th>
+            ACTIONS
+           </th>
+          </tr>
+         </thead>
+         <tbody id="admin-properties-table">
+         </tbody>
+        </table>
+       </div>
+      </article>
+      <article class="panel admin-users-panel">
+       <div class="panel-heading">
+        <div>
+         <h3>
+          Investor accounts
+         </h3>
+         <p>
+          Control user access to the workspace.
+         </p>
+        </div>
+        <span class="table-count" id="admin-user-count">
+         0 USERS
+        </span>
+       </div>
+       <div class="admin-user-list" id="admin-users-list">
+       </div>
+      </article>
+     </div>
+     <article class="panel activity-panel">
+      <div class="panel-heading">
+       <div>
+        <h3>
+         Recent activity
+        </h3>
+        <p>
+         Latest actions recorded by the application.
+        </p>
+       </div>
+       <span class="activity-status">
+        <span class="live-dot">
+        </span>
+        ACTIVITY LOG
+       </span>
+      </div>
+      <div class="activity-list" id="admin-activity-list">
+      </div>
+     </article>
+    </section>
+   </main>
+   <footer class="site-footer">
+    <div class="footer-top">
+     <a class="brand brand-inverse" data-page="overview" href="#">
+      <span class="brand-symbol">
+       <i data-lucide="house">
+       </i>
+      </span>
+      <span>
+       property
+       <span class="brand-gold">
+        pilot
+       </span>
+      </span>
+     </a>
+     <p>
+      Property, with perspective.
+     </p>
+     <button class="btn btn-light" data-page="properties">
+      Explore collection
+      <i data-lucide="arrow-up-right">
+      </i>
+     </button>
+    </div>
+    <div class="footer-bottom">
+     <span>
+      © 2026 PROPERTY PILOT
+     </span>
+     <span>
+      ILLUSTRATIVE PROPERTY DATA · EDUCATIONAL FINANCIAL MODELS
+     </span>
+     <span id="topbar-footer-date">
+      LOCAL DEMO WORKSPACE
+     </span>
+    </div>
+   </footer>
+  </div>
+  <!-- Admin property modal -->
+  <div aria-labelledby="property-modal-title" aria-modal="true" class="modal-backdrop hidden" id="property-modal" role="dialog">
+   <div class="modal-card property-modal-card">
+    <div class="modal-heading">
+     <div>
+      <span class="overline">
+       ADMIN INVENTORY
+      </span>
+      <h2 id="property-modal-title">
+       Add a property
+      </h2>
+      <p>
+       Create or update a listing in the PropertyPilot collection.
+      </p>
+     </div>
+     <button aria-label="Close dialog" class="icon-button" data-close-modal="property-modal">
+      <i data-lucide="x">
+      </i>
+     </button>
+    </div>
+    <form class="modal-form" id="property-admin-form">
+     <input id="admin-property-id" type="hidden"/>
+     <div class="form-grid two-cols">
+      <div class="field-group">
+       <label for="admin-title">
+        Property title
+       </label>
+       <input id="admin-title" maxlength="90" name="title" placeholder="e.g. The Meridian Residences" required=""/>
+      </div>
+      <div class="field-group">
+       <label for="admin-city">
+        City
+       </label>
+       <input id="admin-city" name="city" placeholder="Kolkata" required=""/>
+      </div>
+      <div class="field-group">
+       <label for="admin-locality">
+        Locality
+       </label>
+       <input id="admin-locality" name="locality" placeholder="New Town" required=""/>
+      </div>
+      <div class="field-group">
+       <label for="admin-type">
+        Property type
+       </label>
+       <select id="admin-type" name="type">
+        <option>
+         Apartment
+        </option>
+        <option>
+         Villa
+        </option>
+        <option>
+         Commercial
+        </option>
+        <option>
+         Plot
+        </option>
+       </select>
+      </div>
+      <div class="field-group">
+       <label for="admin-price">
+        Asking price (₹)
+       </label>
+       <input id="admin-price" min="100000" name="price" required="" type="number"/>
+      </div>
+      <div class="field-group">
+       <label for="admin-rent">
+        Monthly rent (₹)
+       </label>
+       <input id="admin-rent" min="0" name="monthlyRent" required="" type="number"/>
+      </div>
+      <div class="field-group">
+       <label for="admin-area">
+        Area (sq ft)
+       </label>
+       <input id="admin-area" min="100" name="area" required="" type="number"/>
+      </div>
+      <div class="field-group">
+       <label for="admin-maintenance">
+        Monthly maintenance (₹)
+       </label>
+       <input id="admin-maintenance" min="0" name="maintenance" type="number" value="0"/>
+      </div>
+      <div class="field-group">
+       <label for="admin-year">
+        Year built
+       </label>
+       <input id="admin-year" max="2100" min="1950" name="yearBuilt" type="number" value="2024"/>
+      </div>
+      <div class="field-group">
+       <label for="admin-bedrooms">
+        Bedrooms
+       </label>
+       <input id="admin-bedrooms" min="0" name="bedrooms" type="number" value="2"/>
+      </div>
+      <div class="field-group">
+       <label for="admin-bathrooms">
+        Bathrooms
+       </label>
+       <input id="admin-bathrooms" min="0" name="bathrooms" type="number" value="2"/>
+      </div>
+      <div class="field-group">
+       <label for="admin-status">
+        Status
+       </label>
+       <select id="admin-status" name="status">
+        <option>
+         Ready to move
+        </option>
+        <option>
+         Tenanted
+        </option>
+        <option>
+         Under construction
+        </option>
+       </select>
+      </div>
+      <div class="field-group">
+       <label for="admin-appreciation">
+        Appreciation assumption (%)
+       </label>
+       <input id="admin-appreciation" max="30" min="-20" name="appreciation" step="0.1" type="number" value="6"/>
+      </div>
+      <div class="field-group">
+       <label for="admin-image">
+        Image URL (optional)
+       </label>
+       <input id="admin-image" name="image" placeholder="https://..." type="url"/>
+      </div>
+      <div class="field-group full-span">
+       <label for="admin-description">
+        Description
+       </label>
+       <textarea id="admin-description" name="description" placeholder="A short description of the property..." rows="3"></textarea>
+      </div>
+     </div>
+     <div class="modal-actions">
+      <button class="btn btn-outline" data-close-modal="property-modal" type="button">
+       Cancel
+      </button>
+      <button class="btn btn-dark" type="submit">
+       Save property
+       <i data-lucide="check">
+       </i>
+      </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div aria-labelledby="help-modal-title" aria-modal="true" class="modal-backdrop hidden" id="help-modal" role="dialog">
+   <div class="modal-card help-modal-card">
+    <div class="modal-heading">
+     <div>
+      <span class="overline">
+       ABOUT THE PROJECT
+      </span>
+      <h2 id="help-modal-title">
+       PropertyPilot
+      </h2>
+      <p>
+       A local demo application for property-investment analysis.
+      </p>
+     </div>
+     <button aria-label="Close dialog" class="icon-button" data-close-modal="help-modal">
+      <i data-lucide="x">
+      </i>
+     </button>
+    </div>
+    <div class="help-modal-content">
+     <div>
+      <i data-lucide="server">
+      </i>
+      <span>
+       <strong>
+        Local REST API
+       </strong>
+       <small>
+        Node.js core HTTP server with JSON-file persistence.
+       </small>
+      </span>
+     </div>
+     <div>
+      <i data-lucide="calculator">
+      </i>
+      <span>
+       <strong>
+        Investment model
+       </strong>
+       <small>
+        EMI, rental yield, net cash flow and simplified holding-period ROI.
+       </small>
+      </span>
+     </div>
+     <div>
+      <i data-lucide="chart-no-axes-combined">
+      </i>
+      <span>
+       <strong>
+        Interactive charts
+       </strong>
+       <small>
+        Chart.js visualizations based on model outputs.
+       </small>
+      </span>
+     </div>
+     <div>
+      <i data-lucide="plug">
+      </i>
+      <span>
+       <strong>
+        Optional integrations
+       </strong>
+       <small>
+        RentCast listings, Unsplash photo search and OpenStreetMap geocoding.
+       </small>
+      </span>
+     </div>
+    </div>
+    <p class="help-modal-disclaimer">
+     All built-in property details are fictional sample data. External providers have their own coverage, terms and API-key requirements. This is educational software, not investment advice.
+    </p>
+   </div>
+  </div>
+ </body>
+</html>
